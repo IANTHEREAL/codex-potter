@@ -10,7 +10,7 @@ CodexPotter CLI takes your instructions and continuously **reconciles** the code
 
 - 🧠 **File system as memory** — Stores instructions in files to resist compaction and preserve all details.
 
-- 📚 **Built-in knowledge base** — Keeps a local KB as an index so that Codex learns project faster in clean contexts.
+- 📚 **Built-in knowledge base** — Keeps a local KB as index so Codex learns project fast in clean contexts.
 
 ## ⚡️ Getting Started
 
