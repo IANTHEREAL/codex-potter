@@ -2,7 +2,7 @@
 
 ## 💡 Why CodexPotter
 
-CodexPotter CLI takes your instructions and continuously **reconciles** the codebase toward your desired state (the [Ralph Wiggum](https://ghuntley.com/ralph/) pattern).
+CodexPotter **reconciles** the codebase toward your instructed state (the [Ralph Wiggum](https://ghuntley.com/ralph/) pattern).
 
 - 🤖 **Codex-first** — Codex subscription is all you need; no extra LLM needed; local skills just works™
 
