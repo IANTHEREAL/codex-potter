@@ -4,13 +4,13 @@
 
 CodexPotter CLI takes your instructions and continuously **reconciles** the codebase toward your desired state (the [Ralph Wiggum](https://ghuntley.com/ralph/) pattern).
 
-- 🤖 **Codex-first** — Codex subscription is all you need; no extra LLM needed; Local skills just works™
+- 🤖 **Codex-first** — Codex subscription is all you need; no extra LLM needed; local skills just works™
 
-- 🚀 **Never worse than Codex** — Only drives Codex, nothing more; no business prompts which may not suit your project.
+- 🚀 **Never worse than Codex** — Drives Codex, nothing more; no business prompts which may not suit you.
 
-- 🧠 **File system as memory** — Stores your instructions in files to resist compaction and preserve all details.
+- 🧠 **File system as memory** — Stores instructions in files to resist compaction and preserve all details.
 
-- 📚 **Built-in knowledge base** - Keeps a local KB as an index / cache so that Codex learns project faster in clean contexts.
+- 📚 **Built-in knowledge base** — Keeps a local KB as an index so that Codex learns project faster in clean contexts.
 
 ## ⚡️ Getting Started
 
@@ -18,13 +18,11 @@ CodexPotter CLI takes your instructions and continuously **reconciles** the code
 cargo build
 ```
 
-Then, run codex-potter CLI (available in `target/debug/codex-potter`) in your project directory:
+Then, run CodexPotter CLI (available in `target/debug/codex-potter`) in your project directory, just like `codex`:
 
 ```sh
 codex-potter --yolo
 ```
-
-Your prompt will become a task assigned to CodexPotter, and CodexPotter will help you run ralph loop to complete it.
 
 ⚠️ **Note:** Unlike codex, follow up prompts will become a **new** task assigned to CodexPotter, **without sharing contexts**.
 
