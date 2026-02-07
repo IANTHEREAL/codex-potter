@@ -29,7 +29,7 @@ This is developer-facing documentation. Start at `README.md` for the full code w
    - injects a fixed developer prompt pointing at the progress file
    - submits a fixed prompt: `Continue working according to the WORKFLOW_INSTRUCTIONS`
 5. Stops early for the current project if the progress file front matter contains `potterflag: true`
-   (checked after each round; queued projects continue normally).
+   (checked after each round; queued projects continue normally), unless `--always-run-rounds` is set.
 
 ## CLI interface
 
@@ -42,6 +42,9 @@ Options:
 - `--codex-bin <path>`: Path to the `codex` binary to launch in app-server mode.
   - Also configurable via `CODEX_BIN` (defaults to `codex`).
 - `--rounds <n>`: Number of turns to run (default: 10; must be >= 1).
+- `--always-run-rounds`: Always run the full `--rounds` count, ignoring early-stop signals.
+  - Overrides stopping early on `potterflag: true` and UI fatal exits.
+  - Ctrl+C (empty composer) still exits immediately.
 - `--sandbox <mode>`: Sandbox mode to request from Codex per turn.
   - One of: `default` (default), `workspace-write`, `read-only`, `danger-full-access`.
   - `default` matches `codex`'s default behavior: no `--sandbox` flag is passed to the app-server
@@ -55,6 +58,7 @@ Examples:
 codex-potter
 codex-potter --codex-bin ./target/debug/codex
 codex-potter --rounds 5
+codex-potter --rounds 5 --always-run-rounds
 codex-potter --sandbox workspace-write
 codex-potter --yolo
 ```

@@ -32,7 +32,7 @@ At a high level, the "control plane" is in `cli/`, while the "rendering plane" i
      - consumes `EventMsg` notifications and renders them as `HistoryCell`s,
      - allows the user to queue additional prompts (stored inside `CodexPotterTui`).
 5. After each round the CLI checks `potterflag` in the progress file and decides whether to stop
-   the current session (`cli/src/project.rs`).
+   the current session (`cli/src/project.rs`), unless `--always-run-rounds` is set.
 6. After the session ends, queued prompts become new sessions (new `.codexpotter/projects/...`
    directories) rather than continuing the same conversation context.
 
@@ -64,7 +64,7 @@ Key modules (high-level):
 
 Key types:
 
-- `Cli` (`cli/src/main.rs`): CLI flags (`--rounds`, `--sandbox`, `--codex-bin`, `--yolo`).
+- `Cli` (`cli/src/main.rs`): CLI flags (`--rounds`, `--always-run-rounds`, `--sandbox`, `--codex-bin`, `--yolo`).
 - `ProjectInit` (`cli/src/project.rs`): derived paths for the progress file.
 - `AppServerLaunchConfig` (`cli/src/app_server_backend.rs`): controls spawn sandbox vs thread
   sandbox and `--yolo` behavior.

@@ -146,7 +146,7 @@ For each round:
    into `HistoryCell`s and renders them.
 6. When a `TurnComplete`, `TurnAborted`, or fatal error event is observed, the round ends. The CLI
    checks the progress file front matter for `potterflag: true` and decides whether to stop the
-   session early (`cli/src/project.rs`).
+   session early (`cli/src/project.rs`), unless `--always-run-rounds` is set.
 
 ### 4) Queued prompts during a turn
 

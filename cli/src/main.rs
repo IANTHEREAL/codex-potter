@@ -73,6 +73,20 @@ struct Cli {
     /// Alias: `--yolo`.
     #[arg(long = "dangerously-bypass-approvals-and-sandbox", alias = "yolo")]
     dangerously_bypass_approvals_and_sandbox: bool,
+
+    /// Always run the full `--rounds` count, ignoring early-stop signals.
+    ///
+    /// By default, CodexPotter stops early when:
+    /// - the UI reports `ExitReason::Fatal`
+    /// - the session progress file sets `potterflag: true`
+    ///
+    /// When this flag is set, CodexPotter ignores those signals and keeps starting new rounds
+    /// until `--rounds` is exhausted.
+    ///
+    /// Ctrl+C with an empty composer (`ExitReason::UserRequested`) always exits immediately.
+    /// If any round reports a fatal exit, the process exits with code 1 after finishing all rounds.
+    #[arg(long)]
+    always_run_rounds: bool,
 }
 
 #[tokio::main(flavor = "multi_thread")]
@@ -80,6 +94,8 @@ async fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     let bypass = cli.dangerously_bypass_approvals_and_sandbox;
     let sandbox = cli.sandbox;
+    let always_run_rounds = cli.always_run_rounds;
+    let mut saw_fatal_exit = false;
 
     let codex_bin = match startup::resolve_codex_bin(&cli.codex_bin) {
         Ok(resolved) => resolved.command_for_spawn,
@@ -186,10 +202,14 @@ async fn main() -> anyhow::Result<()> {
                 ExitReason::Fatal(_) => {
                     backend.abort();
                     let _ = backend.await;
-                    // `std::process::exit` skips destructors, so explicitly drop the UI to restore
-                    // terminal state before exiting.
-                    drop(ui);
-                    std::process::exit(1);
+                    saw_fatal_exit = true;
+                    if !always_run_rounds {
+                        // `std::process::exit` skips destructors, so explicitly drop the UI to
+                        // restore terminal state before exiting.
+                        drop(ui);
+                        std::process::exit(1);
+                    }
+                    continue;
                 }
                 ExitReason::Completed => {}
             }
@@ -197,12 +217,23 @@ async fn main() -> anyhow::Result<()> {
             backend
                 .await
                 .context("app-server render backend panicked")??;
-            if crate::project::progress_file_has_potterflag_true(&workdir, &init.progress_file_rel)
+            if !always_run_rounds
+                && crate::project::progress_file_has_potterflag_true(
+                    &workdir,
+                    &init.progress_file_rel,
+                )
                 .context("check progress file potterflag")?
             {
                 break;
             }
         }
+    }
+
+    if always_run_rounds && saw_fatal_exit {
+        // `std::process::exit` skips destructors, so explicitly drop the UI to restore terminal
+        // state before exiting.
+        drop(ui);
+        std::process::exit(1);
     }
 
     Ok(())
@@ -286,6 +317,12 @@ mod tests {
     fn rounds_must_be_at_least_one() {
         assert!(Cli::try_parse_from(["codex-potter", "--rounds", "0"]).is_err());
         assert!(Cli::try_parse_from(["codex-potter", "--rounds", "1"]).is_ok());
+    }
+
+    #[test]
+    fn always_run_rounds_flag_sets_always_run_rounds() {
+        let cli = Cli::try_parse_from(["codex-potter", "--always-run-rounds"]).expect("parse args");
+        assert!(cli.always_run_rounds);
     }
 
     #[test]

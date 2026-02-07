@@ -51,7 +51,7 @@ The workflow template defines:
 - `potterflag`: `true` | `false`
   - **The only field currently read by the runner.**
   - When `true`, the CLI stops running additional rounds for the current session
-    (`cli/src/project.rs`: `progress_file_has_potterflag_true`).
+    (`cli/src/project.rs`: `progress_file_has_potterflag_true`), unless `--always-run-rounds` is set.
   - Queued sessions (queued user prompts) continue normally.
 
 ### How the file is used at runtime
